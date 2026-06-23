@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rockband Future Core Goal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --paper: #ffffff;
+      --ink: #111111;
+      --muted: #6e6e73;
+      --line: #d7d7dc;
+      --soft: #eeeeF2;
+      --accent: #0a84ff;
+      --warn: #b45309;
+      --ok: #188038;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 48px));
+      margin: 36px auto 64px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.06);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 22px;
+    }
+
+    h3 {
+      margin-top: 22px;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 10px 0 0;
+    }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--soft);
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .summary {
+      margin-top: 16px;
+      color: #2c2c2e;
+      font-size: 17px;
+      max-width: 860px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fbfbfd;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f2ff;
+      color: #0757a6;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 14px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f4f4f6;
+    }
+
+    .decision {
+      border-left: 4px solid var(--accent);
+      background: #f4f9ff;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .warning {
+      border-left: 4px solid var(--warn);
+      background: #fff8ee;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .ok {
+      border-left: 4px solid var(--ok);
+      background: #f2faf4;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: calc(100% - 24px);
+        margin: 12px auto 32px;
+        padding: 22px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">Rockband product architecture</div>
+    <h1>未来核心功能目标：总谱、分谱、角色同步与同步播放</h1>
+    <p class="summary">
+      Rockband 的底层不应该只是一个乐谱编辑器，而应该是一套面向乐队排练和演出的“总谱数据源 + 角色分谱投影 + 实时协同会话”的系统。小节仍然是最小独立单元；总谱决定结构，分谱按乐手身份读取同一份结构并叠加角色相关信息。
+    </p>
+
+    <h2>零、领域标尺：Nashville Number / 乐队排练图表</h2>
+    <div class="decision">
+      <strong>Rockband 的核心判断标准不是五线谱排版，而是乐队能不能快速排练和演出。</strong>
+      这类谱的重点是用最少视觉负担表达 key、tempo、meter、groove、section、repeat、ending、stop、kick、break、hold、cue 和角色提示。它应该像专业乐手手里的 Nashville Number / rhythm chart：读得快、结构清楚、改得快、能同步给不同岗位。
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>层级</th>
+          <th>必须表达什么</th>
+          <th>为什么这是核心</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>歌曲全局</td>
+          <td>Key、Tempo、Meter、Groove/Style、标题、全局备注。</td>
+          <td>乐手先判断调性、速度、拍号和风格，决定整首歌的演奏语境。</td>
+        </tr>
+        <tr>
+          <td>段落结构</td>
+          <td>Intro、Verse、Chorus、Bridge、Tag、Ending、Coda、Vamp、段落标记。</td>
+          <td>排练时最常问的是“从哪里来”“到哪里去”“这段反复几次”。</td>
+        </tr>
+        <tr>
+          <td>小节单元</td>
+          <td>Nashville number / chord shorthand、barline、repeat、ending、stop、kick、break、hold、cue。</td>
+          <td>小节是最小可移动结构；它既承载和声，也承载演奏动作。</td>
+        </tr>
+        <tr>
+          <td>角色分谱</td>
+          <td>鼓、贝斯、键盘、吉他、主唱、MD 的本地提示和隐藏/强调。</td>
+          <td>同一份总谱结构不应复制成多份；角色只叠加自己需要看的信息。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warning">
+      <strong>明确非目标：</strong>
+      第一阶段不要按古典五线谱、音符时值雕刻、乐谱雕版软件的逻辑设计。五线谱能力以后可以作为扩展，但当前核心是 Nashville Number / band chart 的结构化排练信息。
+    </div>
+
+    <h2>一、核心判断</h2>
+    <div class="decision">
+      <strong>不要把子谱做成总谱的复制品。</strong>
+      子谱应该是总谱的实时投影。总谱改了小节、段落、反复、调性、速度、结构顺序，所有子谱自动继承；每个角色只额外保存自己的演奏标记、提示、备注、隐藏/强调规则。
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <strong>母账号 / 总谱</strong>
+        <p>拥有歌曲结构和权威编辑权。负责创建歌曲、段落、小节、调性、速度、拍号、反复、排练标记和全局播放时间线。</p>
+      </section>
+      <section class="card">
+        <strong>子账号 / 分谱</strong>
+        <p>订阅总谱。根据身份读取对应视图，例如鼓手看到 groove、break、fill 提示，键盘看到和声/转位提示，吉他看到节奏型、capo、riff 或 voicing。</p>
+      </section>
+      <section class="card">
+        <strong>身份 / Role</strong>
+        <p>不是账号类型，而是视图过滤器。一个账号可以切换鼓手、键盘、吉他、贝斯、主唱、MD 等身份。</p>
+      </section>
+      <section class="card">
+        <strong>会话 / Session</strong>
+        <p>排练或演出的实时房间。负责在线成员、当前曲目、播放状态、光标位置、同步倒计时和临时指令。</p>
+      </section>
+    </div>
+
+    <h2>二、当前架构审查</h2>
+    <p>当前 Swift 项目的 <code>Song -> Section -> Measure</code> 方向是合适的，可以继续作为总谱骨架。它已经具备专业谱面系统最重要的前提：小节是独立数据单元，并且复制小节会生成新的小节身份。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>现状</th>
+          <th>判断</th>
+          <th>下一步</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Song</code> 保存歌曲、段落、小节。</td>
+          <td>适合做总谱权威数据源。</td>
+          <td>增加可用角色、默认角色、版本号和操作日志。</td>
+        </tr>
+        <tr>
+          <td><code>Measure</code> 有稳定 <code>id</code>，复制时会生成新 <code>id</code>。</td>
+          <td>这是正确底层，不能退回纯数组文本。</td>
+          <td>在小节上挂 <code>RoleOverlay</code>，让分谱是投影，不是副本。</td>
+        </tr>
+        <tr>
+          <td>编辑行为直接改本地 JSON。</td>
+          <td>本地 MVP 可以，但未来实时同步需要事件化。</td>
+          <td>所有新增、删除、移动、复制、修改都记录 <code>ScoreOperation</code>。</td>
+        </tr>
+        <tr>
+          <td>没有账号/服务器层。</td>
+          <td>当前阶段合理。</td>
+          <td>先把本地 operation 模型跑通，再接服务器或 CloudKit/WebSocket。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="decision">
+      <strong>当前落地方向：</strong>
+      保留现有谱面骨架；新增 <code>BandRole</code>、<code>RoleOverlay</code>、<code>ScoreOperation</code>。这一步先解决“总谱和分谱到底是什么关系”，再进入母子账号和实时同步。
+    </div>
+
+    <h2>三、底层数据模型</h2>
+    <p>当前“小节是独立单元格”的方向是对的。后续需要把小节从 UI 概念升级为稳定的数据节点。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>实体</th>
+          <th>职责</th>
+          <th>关键字段</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Song</code></td>
+          <td>一首歌的全局容器。</td>
+          <td>title, key, tempo, meter, style, sections, tempoMap, version</td>
+        </tr>
+        <tr>
+          <td><code>Section</code></td>
+          <td>Intro / Verse / Chorus / Bridge 等段落组。</td>
+          <td>id, rehearsalMark, name, measureIds, repeatRule, notes</td>
+        </tr>
+        <tr>
+          <td><code>Measure</code></td>
+          <td>最小可移动、可复制、可同步的谱面单元。</td>
+          <td>id, orderKey, notation, barline, repeatCount, cue, roleOverlays</td>
+        </tr>
+        <tr>
+          <td><code>RoleOverlay</code></td>
+          <td>某个乐手身份对总谱小节的局部说明。</td>
+          <td>role, measureId, instruction, emphasis, hidden, localNotes</td>
+        </tr>
+        <tr>
+          <td><code>ScoreOperation</code></td>
+          <td>同步时传播的事件，而不是整份谱面。</td>
+          <td>opId, actorId, baseVersion, type, payload, createdAt</td>
+        </tr>
+        <tr>
+          <td><code>LiveSession</code></td>
+          <td>实时排练/演出状态。</td>
+          <td>sessionId, songId, members, transportState, serverClock</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Measure 必须稳定</h3>
+    <ul>
+      <li>每个小节有永久 <code>id</code>，复制时生成新 <code>id</code>。</li>
+      <li>移动小节不靠数组下标同步，靠 <code>orderKey</code> 或明确的 move operation。</li>
+      <li>小节内容变更、段落重排、反复记号、break、cue 都应该是可追踪事件。</li>
+      <li>UI 上可以像纸谱一样连续，但数据上每个小节必须独立。</li>
+    </ul>
+
+    <h2>四、总谱与分谱的关系</h2>
+    <p>推荐使用“总谱 Canonical Score + 分谱 Projection”的关系。</p>
+
+    <ol>
+      <li><strong>总谱保存完整结构：</strong>段落顺序、小节顺序、和声数字、反复、拍号、速度、全局 cue。</li>
+      <li><strong>分谱保存角色叠加层：</strong>例如鼓手的 fill、键盘的 pad/piano 切换、吉他的扫弦/分解、贝斯的根音运动。</li>
+      <li><strong>渲染时合成：</strong><code>RenderedPart = MasterScore + RoleOverlay + UserLocalNotes</code>。</li>
+      <li><strong>总谱结构变更自动传播：</strong>新增/删除/移动小节后，角色叠加层通过 <code>measureId</code> 继续挂在对应小节上。</li>
+      <li><strong>子账号默认不能破坏总谱：</strong>子账号可以写自己的备注和角色标记；是否允许提交总谱修改，由权限决定。</li>
+    </ol>
+
+    <div class="ok">
+      <strong>这样做的直接收益：</strong>
+      一个 32 小节 chorus 如果移动到 bridge 后面，只同步一次 move 操作；鼓手、键盘、吉他各自的备注不需要重写，也不需要复制三份谱。
+    </div>
+
+    <h2>五、实时同步逻辑</h2>
+    <p>同步不要直接传整份 JSON。后期应该传操作日志，也就是事件。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>操作类型</th>
+          <th>例子</th>
+          <th>同步影响</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>measure.update</code></td>
+          <td>把第 8 小节从 <code>5</code> 改成 <code>5sus 5</code></td>
+          <td>所有角色立即看到和声更新；角色备注保留。</td>
+        </tr>
+        <tr>
+          <td><code>measure.move</code></td>
+          <td>把一个小节或一组选中小节移动到新位置</td>
+          <td>总谱顺序变化，所有分谱按新顺序重排。</td>
+        </tr>
+        <tr>
+          <td><code>measure.copyGroup</code></td>
+          <td>复制 4 小节 turnaround</td>
+          <td>生成新小节 id，可选择是否复制角色叠加层。</td>
+        </tr>
+        <tr>
+          <td><code>section.update</code></td>
+          <td>修改 Chorus 名称、段落标记、反复次数</td>
+          <td>影响所有角色视图。</td>
+        </tr>
+        <tr>
+          <td><code>roleOverlay.update</code></td>
+          <td>鼓手给第 12 小节标记 “fill into chorus”</td>
+          <td>默认只影响鼓手分谱，MD 可选择广播给所有人。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>冲突处理</h3>
+    <ul>
+      <li>同一小节同时修改时，服务端按版本号检测冲突。</li>
+      <li>结构操作由母账号或有权限的编辑者优先。</li>
+      <li>角色备注一般不冲突，因为它们属于不同 <code>roleOverlay</code>。</li>
+      <li>离线编辑需要本地操作队列，重新上线后按 <code>baseVersion</code> 合并或提示人工处理。</li>
+    </ul>
+
+    <h2>六、同步播放逻辑</h2>
+    <p>同步播放分两层：先同步“谱面播放光标”，再考虑音频或 backing track。第一版不要直接上复杂音频同步。</p>
+
+    <div class="grid">
+      <section class="card">
+        <strong>谱面播放同步</strong>
+        <p>所有设备看到同一个小节/拍点光标。母账号或 MD 点击播放，服务端广播 <code>playAt(serverTime)</code>，客户端按本地校准后的时钟开始滚动。</p>
+      </section>
+      <section class="card">
+        <strong>音频播放同步</strong>
+        <p>如果后期要同步伴奏、click 或 multitrack，需要更严格的时钟校准、缓冲、延迟补偿和音频资源预下载。</p>
+      </section>
+    </div>
+
+    <h3>推荐播放模型</h3>
+    <ol>
+      <li>服务端维护权威 <code>transportState</code>：stopped / countingIn / playing / paused。</li>
+      <li>客户端定期估算本机时间与服务器时间的偏移。</li>
+      <li>点击播放时服务端广播：<code>playAt = serverNow + 1200ms</code>，给所有设备预备时间。</li>
+      <li>谱面按 tempo map 计算当前小节、拍、tick。</li>
+      <li>暂停、跳小节、跳段落都走服务端事件，保证所有人状态一致。</li>
+    </ol>
+
+    <div class="warning">
+      <strong>结论：</strong>
+      只做个人本地编辑，不需要服务器。要做母账号/子账号、跨设备实时同步、排练房间、同步播放，最终需要服务器或云同步层。CloudKit 可作为 iOS 生态内的账号和数据同步方案，但真正实时的排练控制更适合 WebSocket / realtime server。
+    </div>
+
+    <h2>七、服务器是否必要</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>阶段</th>
+          <th>是否需要服务器</th>
+          <th>可实现能力</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MVP 本地版</td>
+          <td>不需要</td>
+          <td>单人建歌、编辑小节、复制移动、角色切换预览、离线保存。</td>
+        </tr>
+        <tr>
+          <td>云端曲库版</td>
+          <td>需要云数据库，未必需要实时服务器</td>
+          <td>账号登录、多设备同步、曲库共享、权限管理。</td>
+        </tr>
+        <tr>
+          <td>实时排练版</td>
+          <td>需要</td>
+          <td>母账号改谱即时同步、在线成员状态、同步翻页、同步播放光标。</td>
+        </tr>
+        <tr>
+          <td>演出专业版</td>
+          <td>强烈需要</td>
+          <td>低延迟播放控制、setlist、倒计时、角色分谱锁定、演出状态恢复。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>八、建议的开发顺序</h2>
+    <ol>
+      <li><strong>先稳住本地总谱模型：</strong>Song / Section / Measure / RoleOverlay / Operation 的数据结构要先定清楚。</li>
+      <li><strong>做角色投影：</strong>同一首歌可切换鼓手、键盘、吉他、贝斯、主唱等视图。</li>
+      <li><strong>做操作日志：</strong>所有新增、修改、移动、复制、删除都先变成本地 operation。</li>
+      <li><strong>做本地播放光标：</strong>按 tempo 和 meter 让谱面能跟随小节/拍滚动。</li>
+      <li><strong>再接实时同步：</strong>把本地 operation 发送到服务端，其他设备订阅并应用。</li>
+      <li><strong>最后做同步音频：</strong>这部分复杂度高，不应当压在第一版。</li>
+    </ol>
+
+    <h2>九、当前产品方向总结</h2>
+    <p>
+      Rockband 的核心不是“把 PDF 画漂亮”，而是建立专业乐队可用的结构化谱面系统。视觉上像纸谱，数据上是可操作的小节单元；总谱负责结构，分谱负责角色表达；同步层传递操作事件，播放层同步时间线。这个架构能支撑后续的复制小节组、自由移动、角色分谱、母子账号、实时排练和演出控制。
+    </p>
+
+    <p>
+      <span class="tag">Master Score</span>
+      <span class="tag">Part Projection</span>
+      <span class="tag">Measure Cell</span>
+      <span class="tag">Operation Log</span>
+      <span class="tag">Realtime Session</span>
+      <span class="tag">Transport Sync</span>
+    </p>
+  </main>
+</body>
+</html>

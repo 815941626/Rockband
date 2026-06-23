@@ -1,0 +1,13 @@
+.DS_Store
+
+# Xcode build products and local indexes
+DerivedData/
+build/
+.build/
+*.xcactivitylog
+*.xcuserstate
+xcuserdata/
+
+# Codex/local verification artifacts
+.codex-derived-data/
+.verification/
